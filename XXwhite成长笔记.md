@@ -67,4 +67,6 @@
     }
 
 # GroupByKey和ReduceByKey的区别：
-GroupByKey是在shuffle之后进行分组操作，ReduceByKey是在shuffle之前在各个分区先进行一次分区合并操作，shuffle之后再进行一次全局的分组操作。所以在大量数据的情况下，ReduceByKey会更少的数据进行shuffle。
+![ReduceByKey](https://raw.githubusercontent.com/jacksu/utils4s/master/spark-knowledge/images/reduceByKey.png)
+
+![GroupByKey](https://raw.githubusercontent.com/jacksu/utils4s/master/spark-knowledge/images/groupByKey.png)
