@@ -34,3 +34,34 @@
 
         """
       val top10 = spark.sql(sql)
+
+# SparkStreaming 窗口函数：ReduceByKeyAndWindow的使用：
+
+  def realCountAdvClickByWindow(filterDStream: DStream[String]): Unit ={
+    filterDStream.map( log =>{
+      val fields = log.split(",")
+     val y_day_hour_min = DateUtils.formatTimeMinute(new Date( fields(0).toLong))
+      val advid = fields(4).toLong
+      (y_day_hour_min+"_"+advid,1L)
+    }).reduceByKeyAndWindow((a:Long,b:Long) => a+b,Minutes(60),Seconds(20))//每隔20秒统计最近一小时内的数据情况
+      .foreachRDD( rdd =>{
+        //获取数据库链接
+        rdd.foreachPartition( partition =>{
+         partition.foreach( record =>{
+           /////持久化到数据库即可
+         })
+        })
+      })
+  }
+
+# SparkStreaming 中updateStateByKey的使用：
+    /**
+      * 实时统计每天各省各城市广告的点击次数
+      */
+    val resultDStream: DStream[(String, Long)] = date_province_city_advid_1.updateStateByKey(updateFunc)
+
+    def updateFunc(values:Seq[Long], status: Option[Long]):Option[Long]={
+      val currentCount = values.sum
+      val lastCount = status.getOrElse(0)
+      Some(currentCount+lastCount)
+    }
