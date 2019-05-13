@@ -37,7 +37,7 @@
 
 # SparkStreaming 窗口函数ReduceByKeyAndWindow的使用：
 
-  def realCountAdvClickByWindow(filterDStream: DStream[String]): Unit ={
+   def realCountAdvClickByWindow(filterDStream: DStream[String]): Unit ={
     filterDStream.map( log =>{
       val fields = log.split(",")
      val y_day_hour_min = DateUtils.formatTimeMinute(new Date( fields(0).toLong))
