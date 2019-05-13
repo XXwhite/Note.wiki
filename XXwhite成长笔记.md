@@ -35,7 +35,7 @@
         """
       val top10 = spark.sql(sql)
 
-# SparkStreaming 窗口函数-ReduceByKeyAndWindow的使用：
+# SparkStreaming 窗口函数ReduceByKeyAndWindow的使用：
 
   def realCountAdvClickByWindow(filterDStream: DStream[String]): Unit ={
     filterDStream.map( log =>{
