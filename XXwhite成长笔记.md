@@ -14,3 +14,23 @@
 		}
 		System.out.println(Arrays.toString(priorityQueue.toArray()));
 	}
+
+# SparkSql TopN案例：
+
+      df.createOrReplaceTempView("temp_date_province_adv_count")
+      val sql =
+        """
+           SELECT
+                 date,province,advid,count
+           FROM
+           (
+           SELECT
+                 date,province,advid,count,
+                 ROW_NUMBER() OVER(PARTITION BY provnice order by count desc) rank
+           FROM
+                 temp_date_province_adv_count
+             ) tmp
+           WHERE tmp.rank <= 10
+
+        """
+      val top10 = spark.sql(sql)
