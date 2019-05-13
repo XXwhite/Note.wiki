@@ -1,4 +1,5 @@
-小根堆实现opK问题-PriorityQueue：
+# 小根堆实现opK问题-PriorityQueue：
+
 	public static void main(String[] args) {
 		int[] arr = { 1, 5, 6, 4, 2, 3, 9, 8, 7 };
 
