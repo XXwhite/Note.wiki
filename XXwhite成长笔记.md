@@ -70,3 +70,15 @@
 ![ReduceByKey](https://raw.githubusercontent.com/jacksu/utils4s/master/spark-knowledge/images/reduceByKey.png)
 
 ![GroupByKey](https://raw.githubusercontent.com/jacksu/utils4s/master/spark-knowledge/images/groupByKey.png)
+
+
+# 使用Spark-shell 非正常退出可能产生的问题：
+
+再次使用Spark-shell时可能会报错：
+19/05/14 10:49:14 WARN component.AbstractLifeCycle: FAILED Spark@4b56b031{HTTP/1.1}{0.0.0.0:4040}: java.net.BindException: Address already in use
+
+
+19/05/14 10:49:14 WARN component.AbstractLifeCycle: FAILED org.spark_project.jetty.server.Server@4ef4f627: java.net.BindException: Address already in use
+
+
+显示端口占用，但并不影响使用，杀掉之前端口为4040的进程即可，但是 netstat -qa|grep 4040 后未显示任何内容，lost -i :4040 才可以找到该进程，kill掉后重试spark-shell,不再报错。
