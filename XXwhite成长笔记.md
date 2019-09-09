@@ -82,3 +82,20 @@
 
 
 显示端口占用，但并不影响使用，杀掉之前端口为4040的进程即可，但是 netstat -qa|grep 4040 后未显示任何内容，lsof -i :4040 才可以找到该进程，kill掉后重试spark-shell,不再报错。
+
+# Flume发送大文件给kafka的故障解决
+1.The message is 1088783 bytes when serialized which is larger than the maximum request size you have configured with the max.request.size configuration.
+
+在flume的配置文件中增加 max.request.size = 10485760
+在kafka的配置文件中增加 replica.fetch.max.bytes = 10485760    和   message.max.bytes = 10485760
+在消费者配置中添加 max.partition.fetch.bytes = 10485760
+
+2.[ERROR - org.apache.flume.SinkRunner$PollingRunner.run(SinkRunner.java:158)] Unable to deliver event. Exception follows.
+java.lang.IllegalStateException: close() called when transaction is OPEN - you must either commit or rollback first
+
+修改flume-ng文件：
+JAVA_OPTS="-Xmx100m"    #设置大一点，默认是20M
+
+
+
+# 使用Schema-Registry 与kafka 的版本不兼容 主要体现在重启服务后初始化失败，只有第一次可以启动成功，还有就是根本起不来，直接报空指针异常，选择版本时要确保kafka 和 Schema-Registry的scala版本一直不要出现一个时2.10一个是2.11的情况。
