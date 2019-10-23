@@ -104,9 +104,9 @@ JAVA_OPTS="-Xmx100m"    #设置大一点，默认是20M
 # Flume报错Put queue for MemoryTransaction of capacity 100 full,  consider committing more frequently, increasing capacity, or increasing thread count
 在flume的配置中主要涉及三个参数batchSize，transactionCapacity，capacity。transactionCapacity，capacity的默认值是100，配置时batchSize一定不能大于transactionCapacity。
 
-#Jetty使用request.getParts()要进行的配置
+# Jetty使用request.getParts()要进行的配置
 private static final MultipartConfigElement MULTI_PART_CONFIG = new MultipartConfigElement("c:/temp");
 request.setAttribute(Request.__MULTIPART_CONFIG_ELEMENT, MULTI_PART_CONFIG);
 
-#Selvet文件上传插件报错Missing content for multipart request
+# Selvet文件上传插件报错Missing content for multipart request
 在request.getParts()方法之前，一定不要有读取request.getInputStream()的操作，否则就报这个错误，坑死。
