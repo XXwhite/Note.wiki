@@ -83,6 +83,7 @@
 
 显示端口占用，但并不影响使用，杀掉之前端口为4040的进程即可，但是 netstat -qa|grep 4040 后未显示任何内容，lsof -i :4040 才可以找到该进程，kill掉后重试spark-shell,不再报错。
 
+正确姿势："：quit"
 # Flume发送大文件给kafka的故障解决
 ## 1.The message is 1088783 bytes when serialized which is larger than the maximum request size you have configured with the max.request.size configuration.
 
