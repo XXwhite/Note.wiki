@@ -152,4 +152,4 @@ Caused by: org.apache.avro.AvroTypeException: Unsupported type: BYTES
       println("Avro Schema:")
       println(schema.toString())
     }
-  }
+   }
