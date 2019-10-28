@@ -111,3 +111,44 @@ request.setAttribute(Request.__MULTIPART_CONFIG_ELEMENT, MULTI_PART_CONFIG);
 
 # Selvet文件上传插件报错Missing content for multipart request
 在request.getParts()方法之前，一定不要有读取request.getInputStream()的操作，否则就报这个错误，坑死。
+# 使用JsonAvroConverter将Json转Avro过程中报错
+Exception in thread "main" tech.allegro.schema.json2avro.converter.AvroConversionException: Failed to convert JSON to Avro
+	at tech.allegro.schema.json2avro.converter.JsonGenericRecordReader.read(JsonGenericRecordReader.java:58)
+	at tech.allegro.schema.json2avro.converter.JsonGenericRecordReader.read(JsonGenericRecordReader.java:47)
+	at tech.allegro.schema.json2avro.converter.JsonAvroConverter.convertToGenericDataRecord(JsonAvroConverter.java:56)
+	at Test2.main(Test2.java:94)
+Caused by: org.apache.avro.AvroTypeException: Unsupported type: BYTES
+	at tech.allegro.schema.json2avro.converter.JsonGenericRecordReader.read(JsonGenericRecordReader.java:121)
+	at tech.allegro.schema.json2avro.converter.JsonGenericRecordReader.lambda$readRecord$0(JsonGenericRecordReader.java:67)
+	at java.util.LinkedHashMap$LinkedEntrySet.forEach(LinkedHashMap.java:671)
+	at tech.allegro.schema.json2avro.converter.JsonGenericRecordReader.readRecord(JsonGenericRecordReader.java:64)
+	at tech.allegro.schema.json2avro.converter.JsonGenericRecordReader.read(JsonGenericRecordReader.java:56)
+	... 3 more
+
+提示不支持BYTES,schema中确实有bytes，看了源码，也确实不支持bytes，版本是0.2.7，搞了好久最后升级到最新版本就可以了。
+       <dependency>
+            <groupId>tech.allegro.schema.json2avro</groupId>
+            <artifactId>converter</artifactId>
+            <version>0.2.9</version>
+        </dependency>
+
+# 记录找到一个从Json数据转换成Avro Schema的一个工具，帮了大忙省了很多事，就是生成的schema没有加默认值，scala写的。
+      <dependency>
+            <groupId>com.sksamuel.avro4s</groupId>
+            <artifactId>avro4s-json_2.11</artifactId>
+            <version>1.6.2</version>
+        </dependency>
+package J2AS
+
+import com.sksamuel.avro4s.json.JsonToAvroConverter
+import org.apache.avro.Schema
+
+object Json2AvroSchema {
+  def main(args: Array[String]): Unit = {
+    var l = new JsonToAvroConverter("", true);
+    var str = "{\"employees\":[{\"firstName\":\"Bill\",\"lastName\":\"Gates\"},{\"firstName\":\"George\",\"lastName\":\"Bush\"},{\"firstName\":\"Thomas\",\"lastName\":\"Carter\"}]}"
+    val schema: Schema = l.convert("mainbody", str)
+    println("Avro Schema:")
+    println(schema.toString())
+  }
+}
