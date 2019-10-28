@@ -153,3 +153,20 @@ Caused by: org.apache.avro.AvroTypeException: Unsupported type: BYTES
       println(schema.toString())
     }
    }
+# yum -y install nginx 报错
+[root@node2 ~]# yum install nginx
+Loaded plugins: fastestmirror, langpacks
+Repodata is over 2 weeks old. Install yum-cron? Or run: yum makecache fast
+base                                                                                                      | 3.6 kB  00:00:00     
+extras                                                                                                    | 2.9 kB  00:00:00     
+updates                                                                                                   | 2.9 kB  00:00:00     
+(1/2): extras/7/x86_64/primary_db                                                                         | 153 kB  00:00:00     
+(2/2): updates/7/x86_64/primary_db                                                                        | 2.8 MB  00:00:00     
+Determining fastest mirrors
+ * base: mirrors.tuna.tsinghua.edu.cn
+ * extras: mirrors.tuna.tsinghua.edu.cn
+ * updates: mirrors.tuna.tsinghua.edu.cn
+No package nginx available.
+Error: Nothing to do
+
+解决：rpm -ivh http://nginx.org/packages/centos/7/noarch/RPMS/nginx-release-centos-7-0.el7.ngx.noarch.rpm
