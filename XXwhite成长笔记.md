@@ -138,17 +138,18 @@ Caused by: org.apache.avro.AvroTypeException: Unsupported type: BYTES
             <artifactId>avro4s-json_2.11</artifactId>
             <version>1.6.2</version>
         </dependency>
-package J2AS
 
-import com.sksamuel.avro4s.json.JsonToAvroConverter
-import org.apache.avro.Schema
+    package J2AS
 
-object Json2AvroSchema {
-  def main(args: Array[String]): Unit = {
-    var l = new JsonToAvroConverter("", true);
-    var str = "{\"employees\":[{\"firstName\":\"Bill\",\"lastName\":\"Gates\"},{\"firstName\":\"George\",\"lastName\":\"Bush\"},{\"firstName\":\"Thomas\",\"lastName\":\"Carter\"}]}"
-    val schema: Schema = l.convert("mainbody", str)
-    println("Avro Schema:")
-    println(schema.toString())
+    import com.sksamuel.avro4s.json.JsonToAvroConverter
+    import org.apache.avro.Schema
+
+    object Json2AvroSchema {
+      def main(args: Array[String]): Unit = {
+      var l = new JsonToAvroConverter("", true);
+      var str = "{\"employees\":[{\"firstName\":\"Bill\",\"lastName\":\"Gates\"{\"firstName\":\"George\",\"lastName\":\"Bush\"},{\"firstName\":\"Thomas\",\"lastName\":\"Carter\"}]}"
+      val schema: Schema = l.convert("mainbody", str)
+      println("Avro Schema:")
+      println(schema.toString())
+    }
   }
-}
