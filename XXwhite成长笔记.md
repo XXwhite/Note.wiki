@@ -170,3 +170,8 @@ No package nginx available.
 Error: Nothing to do
 
 解决：rpm -ivh http://nginx.org/packages/centos/7/noarch/RPMS/nginx-release-centos-7-0.el7.ngx.noarch.rpm
+
+
+# 记录flume的一次性能调优
+最近对新项目进行压力测试，第二阶段的Agent是由kafkasource和httpsink组成，给的内存有1G左右，capacity参数为10000，每条数据大小9MB,
+flume瞬间OOM，总结后发现，根据1G内存，每条数据9MB,capacity最大为111，所以kafkasource一股脑消费类大量数据到channel中,还没等sink channel中的数据，flume就挂掉了。
