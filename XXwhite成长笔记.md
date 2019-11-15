@@ -174,4 +174,4 @@ Error: Nothing to do
 
 # 记录flume的一次性能调优
 最近对新项目进行压力测试，下游的Agent是由kafkasource和httpsink组成，给的内存有1G左右，capacity参数为10000，每条数据大小9MB,
-flume瞬间OOM，总结后发现，根据1G内存，每条数据9MB,capacity最大为111，所以kafkasource一股脑消费类大量数据到channel中,还没等sink channel中的数据，flume就挂掉了，然后改小了capacity，改为100，虽然没有OOM的错误了，但是还会KafkaSource EXCEPTION, {}。，这应该是由于channel中的event数量满了，不能再放入了，就中断了线程，这种情况要么就增加capacity的数量，要么就加快sink的速度。考量后两者都无法再改变了。于是调节了这个参数 keep-alive ,这个参数的作用是在channel满的时候，在停止进程之前等待的时间，如果等待时间内channel中的event被消费掉了一部分就可以继续放入event了。
+flume瞬间OOM，总结后发现，根据1G内存，每条数据9MB,capacity最大为111，所以kafkasource一股脑消费类大量数据到channel中,还没等sink channel中的数据，flume就挂掉了，然后改小了capacity，改为100，虽然没有OOM的错误了，但是还会KafkaSource EXCEPTION, {}。，这应该是由于channel中的event数量满了，不能再放入了，就中断了线程，这种情况要么就增加capacity的数量，要么就加快sink的速度。考量后两者都无法再改变了。于是调节了这个参数 keep-alive ,这个参数的作用是在channel满的时候，在停止进程之前等待的时间，如果等待时间内channel中的event被消费掉了一部分就可以继续放入event了,这样就能避免启动瞬间数据量很大，导致异常的情况发生。
