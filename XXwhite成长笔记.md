@@ -86,10 +86,10 @@
 正确姿势："：quit"
 # Flume发送大文件给kafka的故障解决
 ## 1.The message is 1088783 bytes when serialized which is larger than the maximum request size you have configured with the max.request.size configuration.
-
-在flume的配置文件中增加 max.request.size = 10485760
-在kafka的配置文件中增加 replica.fetch.max.bytes = 10485760    和   message.max.bytes = 10485760
-在消费者配置中添加 max.partition.fetch.bytes = 10485760
+设置Kafka的producer参数 buffer.memory 要大于最大文件大小 默认32m
+在flume的配置文件中增加 max.request.size = 要大于最大文件大小
+在kafka的配置文件中增加 replica.fetch.max.bytes = 要大于最大文件大小    和   message.max.bytes = 要大于最大文件大小
+在消费者配置中添加 max.partition.fetch.bytes = 要大于最大文件大小
 
 ## 2.[ERROR - org.apache.flume.SinkRunner$PollingRunner.run(SinkRunner.java:158)] Unable to deliver event. Exception follows.
 java.lang.IllegalStateException: close() called when transaction is OPEN - you must either commit or rollback first
